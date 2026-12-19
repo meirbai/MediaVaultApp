@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "496994235419",
+    "project_id": "mediavaultapp-b005b",
+    "storage_bucket": "mediavaultapp-b005b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:496994235419:android:e15c2bec3d164fbcc874be",
+        "android_client_info": {
+          "package_name": "com.example.mediavaultapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgunZEHfn978E3nohcbH_7n0kXrxpieUM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
