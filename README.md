@@ -160,49 +160,7 @@ app/src/main/java/com/example/mediavaultapp/
     └── videos/
 ```
 
----
 
-## Requirements & Skills Mapping
-
-| ID | Requirement | Implemented In |
-| --- | --- | --- |
-| AR-1 | `presentation/`, `domain/`, `data/`, `di/` packages | Project tree above |
-| AR-2 | Clean `domain/` (no Android/Room/Retrofit/Firebase imports) | `domain/model/`, `domain/repository/`, `domain/usecase/` |
-| AR-3 | Repository interfaces in `domain/`, impls in `data/` | `domain/repository/*.kt` & `data/repository/*Impl.kt` |
-| AR-4 | Use cases hold business logic | `domain/usecase/VaultUseCases.kt`, `MediaSearchUseCases.kt`, `GetFavoriteSongsUseCase.kt`, `GetFilteredSongsUseCase.kt` |
-| AR-5 | One ViewModel per screen exposing read-only `StateFlow<UiState>` | `AuthViewModel`, `HomeViewModel`, `VideosViewModel`, `AudiobooksViewModel`, `VaultViewModel`, `VaultDetailViewModel`, `LibraryViewModel`, `DetailViewModel`, `FavoritesViewModel`, `MusicStudioViewModel`, `PlaylistDetailViewModel`, `SettingsViewModel` |
-| AR-6 | Unidirectional data flow (UDF) | All `*Route` / `*Screen` composables in `presentation/` |
-| AR-7 | Hilt DI modules + `@HiltAndroidApp` | `di/DataModule.kt`, `DatabaseModule.kt`, `FirebaseModule.kt`, `NetworkModule.kt`, `MediaVaultApp.kt` |
-| AR-8 | DTO & Room entity mappers | `data/local/db/EntityMappers.kt`, `data/remote/TrackDto.kt`, `YouTubeApi.kt` |
-| AR-9 | Single-Activity app hosting only `NavHost` | `MainActivity.kt`, `presentation/AppNavigation.kt` |
-| AR-10 | `Service` registered in manifest | `data/service/MediaDownloadService.kt`, `AndroidManifest.xml` |
-| FN-1 | Install, sign in and follow the main flow | MainActivity → Home → Music Studio → Vault |
-| FN-2 | Full CRUD (Create, Read, Update, Delete) | `VaultScreen.kt`, `VaultDetailScreen.kt`, `VaultRepositoryImpl.kt` |
-| FN-3 | 4+ screens with Navigation Compose + route arguments | `presentation/AppNavigation.kt`, `Routes.kt` (`detail/{songId}`, `vault/{itemId}`) |
-| FN-4 | REST API calls via Retrofit + Gson | `data/remote/MusicApi.kt`, `YouTubeApi.kt` |
-| FN-5 | Loading, Empty, and Error + Retry states | `LibraryScreen.kt`, `VideosScreen.kt`, `AudiobooksScreen.kt`, `VaultScreen.kt`, `DetailScreen.kt` |
-| FN-6 | Room local database with `Flow` DAOs | `data/local/db/MediaVaultDatabase.kt`, `Entities.kt`, `Daos.kt` |
-| FN-7 | DataStore saves user settings | `data/repository/SettingsRepositoryImpl.kt` |
-| FN-8 | Offline API caching in Room | `SongRepositoryImpl.kt`, `VideoRepositoryImpl.kt`, `AudiobookRepositoryImpl.kt` |
-| FN-9 | Rotation & lifecycle state survival | ViewModels + `rememberSaveable` across forms/dialogs |
-| FN-10/11 | `viewModelScope`, `Dispatchers.IO`, `stateIn`, `catch`/`try-catch` | All ViewModels and Repositories |
-| FN-12 | Runtime permission (`POST_NOTIFICATIONS`) | `settings/SettingsScreen.kt` and `MediaDownloadService.kt` |
-| FN-13 | Firebase Auth (sign up, sign in, sign out, persistent session) | `AuthRepositoryImpl.kt`, `AuthScreen.kt`, `SettingsScreen.kt` |
-| FN-14 | Firestore under `users/{uid}` + owner-only rules | `VaultRepositoryImpl.kt`, `firestore.rules` |
-| UI-1..10 | Compose Material 3 custom theme, dark mode, accessibility, animations | `presentation/theme/Theme.kt`, `AccentColor.kt`, `Components.kt` |
-| CQ-1, CQ-2 | Kotlin data classes and nullable values | Domain models and entity mappers |
-| CQ-3, CQ-4 | Class responsibilities and static checks | Repository interfaces and `:app:lintDebug` |
-| DD-1, DD-2, DD-3 | Source history, setup and architecture | Git log and sections above |
-| DD-4, DD-5, DD-6 | Screenshots, demo and debug build | Delivery section below |
-| DD-7 | Skills mapping | This table |
-
-## Defense walkthrough
-
-1. Sign in, search for a video and save it. Explain how Room updates the UI immediately and Firestore stores the account copy.
-2. Open Vault, edit a title, cancel the discard prompt and save. Create a playlist and preview its sharing dialog.
-3. Download an item, disconnect and play it locally. Explain why the notification permission is optional.
-4. Reconnect, allow pending sync to complete and sign out. Use a second test account to show a separate library. Return to the first account and confirm the original item remains.
-5. See [the test plan](docs/verification.md) for expected results and recovery checks.
 
 ## Delivery
 
