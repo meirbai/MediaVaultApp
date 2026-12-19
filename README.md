@@ -206,4 +206,6 @@ app/src/main/java/com/example/mediavaultapp/
 
 ## Delivery
 
+[Download MediaVault for Android](https://github.com/meirbai/MediaVaultApp/releases/download/defense-v1.0.1/MediaVault-debug.apk) · [Release and SHA-256 checksum](https://github.com/meirbai/MediaVaultApp/releases/tag/defense-v1.0.1)
+
 Build the debug APK with `./gradlew :app:assembleDebug`. The output is `app/build/outputs/apk/debug/app-debug.apk`. See [GitHub Releases](https://github.com/meirbai/MediaVaultApp/releases) for published builds.
