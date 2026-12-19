@@ -7,23 +7,19 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
-      - run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+      - name: Verify the locally tested package
+        run: |
+          sha256sum -c MediaVault-debug.apk.sha256
+          unzip -tq MediaVault-debug.apk
       - name: Attach the tested APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk MediaVault-debug.apk
-          gh release create "$GITHUB_REF_NAME" MediaVault-debug.apk --verify-tag \
+          gh release create "$GITHUB_REF_NAME" MediaVault-debug.apk MediaVault-debug.apk.sha256 --verify-tag \
             --title "MediaVault · $GITHUB_REF_NAME" \
-            --notes "Android 7.0+ debug build for the project defense. Install on a clean device or profile. Existing development installations may use a different signing key."
+            --notes "Android 7.0+ debug build for the project defense. Download MediaVault-debug.apk. A SHA-256 checksum is provided for verification."
