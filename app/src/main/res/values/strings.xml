@@ -1,3 +1,23 @@
 <resources>
-    <string name="app_name">MediaVaultApp</string>
+    <string name="app_name">MediaVault</string>
+    <string name="timer_countdown">%1$02d:%2$02d</string>
+    <string name="timer_finished">Time is up!</string>
+    <string name="timer_notification_text">Your MediaVault timer has finished.</string>
+    <string name="timer_channel">Timer alerts</string>
+    <string name="timer_notifications_disabled">Notifications are off. Tap Start to allow them, or enable notifications in Android app settings.</string>
+    <string name="timer_invalid_duration">Enter 0–999 minutes and 0–59 seconds, with a total of at least 1 second.</string>
+    <string name="download_channel">Media downloads</string>
+    <string name="download_notification_title">MediaVault Download</string>
+    <string name="download_complete_text">Downloaded: %1$s</string>
+    <string name="download_failed_text">Failed to download: %1$s</string>
+    <string name="auth_sign_in">Sign In</string>
+    <string name="auth_sign_up">Create Account</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_name_label">Display Name</string>
+    <string name="videos_title">YouTube &amp; Videos</string>
+    <string name="audiobooks_title">Audiobooks</string>
+    <string name="vault_title">My Vault</string>
+    <string name="offline_cache_banner">Offline mode — showing cached results</string>
 </resources>

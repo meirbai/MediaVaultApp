@@ -1,0 +1,25 @@
+name: Android debug release
+on:
+  push:
+    tags: ['defense-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the locally tested package
+        run: |
+          sha256sum -c MediaVault-debug.apk.sha256
+          unzip -tq MediaVault-debug.apk
+      - name: Attach the tested APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" MediaVault-debug.apk MediaVault-debug.apk.sha256 --verify-tag \
+            --title "MediaVault · $GITHUB_REF_NAME" \
+            --notes "Android 7.0+ debug build for the project defense. Download MediaVault-debug.apk. A SHA-256 checksum is provided for verification."
